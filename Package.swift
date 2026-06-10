@@ -597,6 +597,15 @@ let package = Package(
             path: "Sources/Services/MachineAPIService/Server"
         ),
         .executableTarget(
+            name: "container-compose",
+            dependencies: [
+                .product(name: "ArgumentParser", package: "swift-argument-parser"),
+                "Yams",
+            ],
+            path: "Sources/Plugins/Compose",
+            exclude: ["config.toml"]
+        ),
+        .executableTarget(
             name: "machine-apiserver",
             dependencies: [
                 .product(name: "ArgumentParser", package: "swift-argument-parser"),
